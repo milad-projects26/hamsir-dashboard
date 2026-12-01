@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>همسیر | داشبورد مدیریت شراکت</title>
+<style>
+:root{--bg:#0b1220;--panel:#121c2e;--panel2:#17243a;--line:#263650;--text:#eef4ff;--muted:#9aabc4;--accent:#6ee7b7;--blue:#7dd3fc;--red:#fda4af;--gold:#fcd34d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101b2d);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:1100px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand h1{margin:0;font-size:25px}.brand p{margin:3px 0;color:var(--muted);font-size:13px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--accent);font-size:12px}
+nav{display:flex;gap:8px;overflow:auto;padding:5px 0 14px}
+nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:12px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--accent);color:#082016;border-color:var(--accent);font-weight:bold}
+.btn.danger{color:var(--red)}.btn.small{padding:5px 9px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 18px}
+.card,.panel{background:rgba(18,28,46,.96);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px #0002}
+.metric small{color:var(--muted)}.metric strong{display:block;font-size:22px;margin-top:5px}.green{color:var(--accent)}.red{color:var(--red)}.gold{color:var(--gold)}
+h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+input,select,textarea{width:100%;background:#0d1728;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+label{display:block;color:var(--muted);font-size:12px;margin:8px 0 4px}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.formgrid .full{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:normal}
+.tablewrap{overflow:auto}.empty{text-align:center;color:var(--muted);padding:24px}
+.view{display:none}.view.active{display:block}
+.notice{background:#102b2a;border:1px solid #1d5b50;color:#b8f5df;border-radius:12px;padding:11px 13px;font-size:13px;margin:12px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.wrap{padding:12px}.metric strong{font-size:19px}}
+@media(max-width:420px){.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.brand h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><h1>همسیر <span class="green">●</span></h1><p>داشبورد مدیریت پروژه و شراکت</p></div>
+ <span class="pill">نسخه ۱.۰ · ذخیره روی همین دستگاه</span>
+</header>
+<nav id="tabs">
+ <button class="active" data-view="home">نمای کلی</button>
+ <button data-view="partners">شرکا</button>
+ <button data-view="projects">پروژه‌ها</button>
+ <button data-view="money">تراکنش‌ها</button>
+ <button data-view="reports">گزارش‌ها</button>
+ <button data-view="settings">پشتیبان‌گیری</button>
+</nav>
+
+<section id="home" class="view active">
+ <div class="row"><div><h2>نمای کلی کسب‌وکار</h2><div class="muted" id="today"></div></div><button class="btn primary" onclick="showView('projects')">＋ پروژه جدید</button></div>
+ <div class="grid">
+  <div class="card metric"><small>کل درآمد</small><strong class="green" id="totalIncome">۰ تومان</strong></div>
+  <div class="card metric"><small>کل هزینه</small><strong class="red" id="totalExpense">۰ تومان</strong></div>
+  <div class="card metric"><small>سود خالص</small><strong id="netProfit">۰ تومان</strong></div>
+  <div class="card metric"><small>پروژه‌های فعال</small><strong class="gold" id="activeProjects">۰</strong></div>
+ </div>
+ <div class="split">
+  <div class="panel"><h2>آخرین تراکنش‌ها</h2><div id="recentTransactions" class="muted">هنوز تراکنشی ثبت نشده است.</div></div>
+  <div class="panel"><h2>پروژه‌های اخیر</h2><div id="recentProjects" class="muted">هنوز پروژه‌ای ثبت نشده است.</div></div>
+ </div>
+ <div class="notice">اطلاعات در حافظه مرورگر همین دستگاه ذخیره می‌شود. برای جلوگیری از ازدست‌رفتن اطلاعات، از بخش «پشتیبان‌گیری» خروجی بگیر.</div>
+</section>
+
+<section id="partners" class="view">
+ <div class="row"><h2>مدیریت شرکا</h2></div>
+ <div class="panel">
+  <div class="formgrid">
+   <div><label>نام شریک</label><input id="partnerName" placeholder="مثلاً علی رضایی"></div>
+   <div><label>شماره تماس (اختیاری)</label><input id="partnerPhone" placeholder="09..."></div>
+   <div><label>درصد سهم از سود</label><input id="partnerShare" type="number" min="0" max="100" placeholder="مثلاً ۳۰"></div>
+   <div><label>توضیحات (اختیاری)</label><input id="partnerNote" placeholder="نقش یا توضیح"></div>
+  </div>
+  <div class="actions"><button class="btn primary" onclick="addPartner()">ثبت شریک</button></div>
+ </div>
+ <div class="panel" style="margin-top:14px"><div class="tablewrap"><table><thead><tr><th>نام</th><th>تماس</th><th>سهم</th><th>توضیحات</th><th>عملیات</th></tr></thead><tbody id="partnersTable"></tbody></table></div></div>
+</section>
+
+<section id="projects" class="view">
+ <h2>مدیریت پروژه‌ها</h2>
+ <div class="panel">
+  <div class="formgrid">
+   <div><label>نام پروژه</label><input id="projectName" placeholder="مثلاً طراحی سایت فروشگاهی"></div>
+   <div><label>مشتری / کارفرما</label><input id="projectClient" placeholder="نام مشتری"></div>
+   <div><label>مبلغ قرارداد (تومان)</label><input id="projectAmount" type="number" min="0" placeholder="مثلاً ۵۰۰۰۰۰۰۰"></div>
+   <div><label>وضعیت</label><select id="projectStatus"><option value="در حال انجام">در حال انجام</option><option value="در انتظار">در انتظار</option><option value="تکمیل‌شده">تکمیل‌شده</option><option value="لغوشده">لغوشده</option></select></div>
+   <div class="full"><label>توضیحات</label><textarea id="projectNote" rows="2" placeholder="جزئیات پروژه..."></textarea></div>
+  </div>
+  <div class="actions"><button class="btn primary" onclick="addProject()">ثبت پروژه</button></div>
+ </div>
+ <div class="panel" style="margin-top:14px"><div class="tablewrap"><table><thead><tr><th>پروژه</th><th>مشتری</th><th>قرارداد</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="projectsTable"></tbody></table></div></div>
+</section>
+
+<section id="money" class="view">
+ <h2>ثبت درآمد و هزینه</h2>
+ <div class="panel">
+  <div class="formgrid">
+   <div><label>نوع تراکنش</label><select id="moneyType"><option value="income">درآمد</option><option value="expense">هزینه</option></select></div>
+   <div><label>مبلغ (تومان)</label><input id="moneyAmount" type="number" min="1" placeholder="مبلغ به تومان"></div>
+   <div><label>عنوان</label><input id="moneyTitle" placeholder="مثلاً دریافت پیش‌پرداخت"></div>
+   <div><label>مرتبط با پروژه</label><select id="moneyProject"><option value="">بدون پروژه</option></select></div>
+   <div><label>تاریخ</label><input id="moneyDate" type="date"></div>
+   <div><label>یادداشت</label><input id="moneyNote" placeholder="اختیاری"></div>
+  </div>
+  <div class="actions"><button class="btn primary" onclick="addTransaction()">ثبت تراکنش</button></div>
+ </div>
+ <div class="panel" style="margin-top:14px"><div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>عنوان</th><th>نوع</th><th>پروژه</th><th>مبلغ</th><th>عملیات</th></tr></thead><tbody id="moneyTable"></tbody></table></div></div>
+</section>
+
+<section id="reports" class="view">
+ <h2>گزارش مالی و سهم شرکا</h2>
+ <div class="grid">
+  <div class="card metric"><small>درآمد</small><strong class="green" id="reportIncome">۰</strong></div>
+  <div class="card metric"><small>هزینه</small><strong class="red" id="reportExpense">۰</strong></div>
+  <div class="card metric"><small>سود / زیان</small><strong id="reportNet">۰</strong></div>
+  <div class="card metric"><small>تعداد شرکا</small><strong id="reportPartners">۰</strong></div>
+ </div>
+ <div class="panel"><h2>تقسیم سود بر اساس درصد ثبت‌شده</h2><p class="muted">محاسبه بر مبنای سود خالص کل انجام می‌شود. مجموع درصد سهم‌ها بهتر است ۱۰۰٪ باشد.</p><div class="tablewrap"><table><thead><tr><th>شریک</th><th>درصد سهم</th><th>سهم از سود خالص</th></tr></thead><tbody id="sharesTable"></tbody></table></div></div>
+</section>
+
+<section id="settings" class="view">
+ <h2>پشتیبان‌گیری و تنظیمات</h2>
+ <div class="panel">
+  <p>برای نگهداری امن اطلاعات، هر چند وقت یک‌بار فایل پشتیبان JSON بگیر. این فایل را می‌توانی بعداً در همین داشبورد بازیابی کنی.</p>
+  <div class="actions"><button class="btn primary" onclick="exportData()">دانلود فایل پشتیبان</button><button class="btn" onclick="document.getElementById('importFile').click()">بازیابی پشتیبان</button><input id="importFile" type="file" accept="application/json" style="display:none" onchange="importData(event)"></div>
+  <hr style="border-color:var(--line);margin:18px 0">
+  <p class="muted">حذف همه اطلاعات، برگشت‌پذیر نیست. قبل از انجام آن حتماً پشتیبان بگیر.</p>
+  <button class="btn danger" onclick="clearAll()">حذف همه اطلاعات</button>
+ </div>
+</section>
+<footer>همسیر · ابزار مدیریت داخلی پروژه و شراکت · مبالغ به تومان</footer>
+</div>
+<script>
+const KEY='hamsir_dashboard_v1';
+let db={partners:[],projects:[],transactions:[]};
+const $=id=>document.getElementById(id);
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const money=n=>fa(n)+' تومان';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.partners)&&Array.isArray(x.projects)&&Array.isArray(x.transactions))db=x}catch(e){}}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='money')fillProjectSelect()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function addPartner(){let name=$('partnerName').value.trim(),share=Number($('partnerShare').value||0);if(!name)return alert('نام شریک را وارد کن.');if(share<0||share>100)return alert('درصد سهم باید بین صفر تا ۱۰۰ باشد.');db.partners.push({id:Date.now(),name,phone:$('partnerPhone').value,share,note:$('partnerNote').value});['partnerName','partnerPhone','partnerShare','partnerNote'].forEach(x=>$(x).value='');save()}
+function addProject(){let name=$('projectName').value.trim(),amount=Number($('projectAmount').value||0);if(!name)return alert('نام پروژه را وارد کن.');db.projects.push({id:Date.now(),name,client:$('projectClient').value,amount,status:$('projectStatus').value,note:$('projectNote').value});['projectName','projectClient','projectAmount','projectNote'].forEach(x=>$(x).value='');save()}
+function fillProjectSelect(){let s=$('moneyProject');s.innerHTML='<option value="">بدون پروژه</option>'+db.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}
+function addTransaction(){let amount=Number($('moneyAmount').value||0),title=$('moneyTitle').value.trim();if(amount<=0||!title)return alert('عنوان و مبلغ معتبر وارد کن.');db.transactions.push({id:Date.now(),type:$('moneyType').value,amount,title,projectId:$('moneyProject').value,date:$('moneyDate').value||new Date().toISOString().slice(0,10),note:$('moneyNote').value});['moneyAmount','moneyTitle','moneyNote'].forEach(x=>$(x).value='');save()}
+function del(kind,id){if(!confirm('برای حذف مطمئنی؟'))return;db[kind]=db[kind].filter(x=>x.id!==id);save()}
+function totals(){let inc=db.transactions.filter(t=>t.type==='income').reduce((a,t)=>a+t.amount,0),exp=db.transactions.filter(t=>t.type==='expense').reduce((a,t)=>a+t.amount,0);return {inc,exp,net:inc-exp}}
+function render(){
+ let t=totals();$('totalIncome').textContent=money(t.inc);$('totalExpense').textContent=money(t.exp);$('netProfit').textContent=money(t.net);$('netProfit').className=t.net>=0?'green':'red';$('activeProjects').textContent=fa(db.projects.filter(p=>p.status==='در حال انجام').length);
+ $('partnersTable').innerHTML=db.partners.length?db.partners.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.phone||'—')}</td><td>${fa(p.share)}٪</td><td>${esc(p.note||'—')}</td><td><button class="btn small danger" onclick="del('partners',${p.id})">حذف</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">هنوز شریکی ثبت نشده است.</td></tr>';
+ $('projectsTable').innerHTML=db.projects.length?db.projects.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.client||'—')}</td><td>${money(p.amount)}</td><td>${esc(p.status)}</td><td><button class="btn small danger" onclick="del('projects',${p.id})">حذف</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">هنوز پروژه‌ای ثبت نشده است.</td></tr>';
+ $('moneyTable').innerHTML=db.transactions.length?db.transactions.slice().reverse().map(x=>{let p=db.projects.find(p=>String(p.id)===String(x.projectId));return `<tr><td>${esc(x.date)}</td><td>${esc(x.title)}</td><td class="${x.type==='income'?'green':'red'}">${x.type==='income'?'درآمد':'هزینه'}</td><td>${esc(p?.name||'—')}</td><td>${money(x.amount)}</td><td><button class="btn small danger" onclick="del('transactions',${x.id})">حذف</button></td></tr>`}).join(''):'<tr><td colspan="6" class="empty">هنوز تراکنشی ثبت نشده است.</td></tr>';
+ $('recentTransactions').innerHTML=db.transactions.length?db.transactions.slice(-4).reverse().map(x=>`<div class="row"><span>${esc(x.title)}</span><b class="${x.type==='income'?'green':'red'}">${x.type==='income'?'+':'−'}${money(x.amount)}</b></div>`).join('<hr style="border-color:var(--line)">'):'هنوز تراکنشی ثبت نشده است.';
+ $('recentProjects').innerHTML=db.projects.length?db.projects.slice(-4).reverse().map(p=>`<div class="row"><span>${esc(p.name)}</span><span class="muted">${esc(p.status)}</span></div>`).join('<hr style="border-color:var(--line)">'):'هنوز پروژه‌ای ثبت نشده است.';
+ $('reportIncome').textContent=money(t.inc);$('reportExpense').textContent=money(t.exp);$('reportNet').textContent=money(t.net);$('reportNet').className=t.net>=0?'green':'red';$('reportPartners').textContent=fa(db.partners.length);
+ $('sharesTable').innerHTML=db.partners.length?db.partners.map(p=>`<tr><td>${esc(p.name)}</td><td>${fa(p.share)}٪</td><td>${money(t.net*p.share/100)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">ابتدا شریک ثبت کن.</td></tr>';
+ fillProjectSelect();
+}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hamsir-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.partners)||!Array.isArray(x.projects)||!Array.isArray(x.transactions))throw 0;db=x;save();alert('پشتیبان با موفقیت بازیابی شد.')}catch(err){alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f);e.target.value=''}
+function clearAll(){if(confirm('همه شرکا، پروژه‌ها و تراکنش‌ها حذف شوند؟')){db={partners:[],projects:[],transactions:[]};save()}}
+$('today').textContent='امروز: '+new Date().toLocaleDateString('fa-IR');
+$('moneyDate').value=new Date().toISOString().slice(0,10);
+load();render();
+</script>
+</body>
+</html>
