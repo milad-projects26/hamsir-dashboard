@@ -36,7 +36,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
 @media(max-width:420px){.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.brand h1{font-size:21px}}
 </style>
 </head>
-<body>
+<body><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
 <div class="wrap">
 <header class="top">
  <div class="brand"><h1>همسیر <span class="green">●</span></h1><p>داشبورد مدیریت پروژه و شراکت</p></div>
